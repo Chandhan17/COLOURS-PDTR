@@ -1,0 +1,70 @@
+:root {
+	--colours-black: #171717;
+	--colours-gold: #B08D57;
+	--colours-ivory: #F5F3F0;
+	--colours-white: #FFFFFF;
+
+	--colours-font-body: Arial, Helvetica, sans-serif;
+	--colours-font-heading: Arial, Helvetica, sans-serif;
+	--colours-font-size-base: 1rem;
+	--colours-line-height-body: 1.6;
+	--colours-line-height-heading: 1.2;
+
+	--colours-container-width: 75rem;
+	--colours-container-gutter: 1.25rem;
+
+	--colours-spacing-1: 0.25rem;
+	--colours-spacing-2: 0.5rem;
+	--colours-spacing-3: 0.75rem;
+	--colours-spacing-4: 1rem;
+	--colours-spacing-5: 1.5rem;
+	--colours-spacing-6: 2rem;
+	--colours-spacing-7: 3rem;
+	--colours-spacing-8: 4rem;
+
+	--colours-border-color: #D8D4CF;
+	--colours-border-width: 1px;
+	--colours-border-radius: 0.125rem;
+	--colours-transition-duration: 180ms;
+	--colours-transition-easing: ease-in-out;
+
+	--colours-breakpoint-tablet: 48rem;
+	--colours-breakpoint-desktop: 64rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	color: var(--colours-black);
+	font-family: var(--colours-font-body);
+	font-size: var(--colours-font-size-base);
+	line-height: var(--colours-line-height-body);
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+:focus-visible {
+	outline: 3px solid var(--colours-gold);
+	outline-offset: 3px;
+}
+
+/* CSS custom properties cannot be used in media query conditions. */
+@media (min-width: 48rem) {
+	:root {
+		--colours-container-gutter: 2rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	:root {
+		--colours-container-gutter: 2.5rem;
+	}
+}
