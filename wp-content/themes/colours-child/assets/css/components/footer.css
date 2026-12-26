@@ -1,0 +1,24 @@
+.colours-site-footer {
+	border-top: var(--colours-border-width) solid var(--colours-border-color);
+	background: var(--colours-black);
+	color: var(--colours-ivory);
+}
+
+.colours-site-footer__inner {
+	width: min(100%, var(--colours-container-width));
+	margin-inline: auto;
+	padding: var(--colours-spacing-5) var(--colours-container-gutter);
+}
+
+.colours-site-footer__copyright {
+	margin: 0;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 48rem) {
+	.colours-site-footer__inner {
+		padding-block: var(--colours-spacing-4);
+	}
+}

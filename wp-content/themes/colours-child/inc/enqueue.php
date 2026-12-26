@@ -17,6 +17,9 @@ function colours_child_enqueue_assets() {
 	$stylesheet_path = $theme_directory . '/style.css';
 	$base_css_path   = $theme_directory . '/assets/css/base.css';
 	$script_path     = $theme_directory . '/assets/js/storefront.js';
+	$header_css_path = $theme_directory . '/assets/css/components/header.css';
+	$header_js_path  = $theme_directory . '/assets/js/components/header.js';
+	$footer_css_path = $theme_directory . '/assets/css/components/footer.css';
 
 	wp_enqueue_style(
 		'colours-child-style',
@@ -32,6 +35,20 @@ function colours_child_enqueue_assets() {
 		filemtime( $base_css_path )
 	);
 
+	wp_enqueue_style(
+		'colours-header',
+		$theme_uri . '/assets/css/components/header.css',
+		array( 'colours-base' ),
+		filemtime( $header_css_path )
+	);
+
+	wp_enqueue_style(
+		'colours-footer',
+		$theme_uri . '/assets/css/components/footer.css',
+		array( 'colours-base' ),
+		filemtime( $footer_css_path )
+	);
+
 	wp_enqueue_script(
 		'colours-storefront',
 		$theme_uri . '/assets/js/storefront.js',
@@ -39,5 +56,33 @@ function colours_child_enqueue_assets() {
 		filemtime( $script_path ),
 		true
 	);
+
+	wp_enqueue_script(
+		'colours-header',
+		$theme_uri . '/assets/js/components/header.js',
+		array( 'colours-storefront' ),
+		filemtime( $header_js_path ),
+		true
+	);
+
+	if ( is_front_page() ) {
+		$hero_css_path = $theme_directory . '/assets/css/components/hero.css';
+		$hero_js_path  = $theme_directory . '/assets/js/components/hero.js';
+
+		wp_enqueue_style(
+			'colours-hero',
+			$theme_uri . '/assets/css/components/hero.css',
+			array( 'colours-base' ),
+			filemtime( $hero_css_path )
+		);
+
+		wp_enqueue_script(
+			'colours-hero',
+			$theme_uri . '/assets/js/components/hero.js',
+			array( 'colours-storefront' ),
+			filemtime( $hero_js_path ),
+			true
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'colours_child_enqueue_assets', 20 );
