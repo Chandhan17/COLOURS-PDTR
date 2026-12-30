@@ -70,6 +70,7 @@ function colours_child_enqueue_assets() {
 		$hero_js_path         = $theme_directory . '/assets/js/components/hero.js';
 		$category_css_path    = $theme_directory . '/assets/css/components/shop-by-category.css';
 		$collections_css_path = $theme_directory . '/assets/css/components/featured-collections.css';
+		$new_arrivals_css_path = $theme_directory . '/assets/css/components/new-arrivals.css';
 
 		wp_enqueue_style(
 			'colours-hero',
@@ -90,6 +91,13 @@ function colours_child_enqueue_assets() {
 			$theme_uri . '/assets/css/components/featured-collections.css',
 			array( 'colours-base' ),
 			filemtime( $collections_css_path )
+		);
+
+		wp_enqueue_style(
+			'colours-new-arrivals',
+			$theme_uri . '/assets/css/components/new-arrivals.css',
+			array( 'colours-base' ),
+			filemtime( $new_arrivals_css_path )
 		);
 
 		wp_enqueue_script(

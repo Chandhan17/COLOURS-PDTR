@@ -12,6 +12,7 @@ get_header();
 		<?php get_template_part( 'template-parts/home/hero' ); ?>
 		<?php get_template_part( 'template-parts/home/shop-by-category' ); ?>
 		<?php get_template_part( 'template-parts/home/featured-collections' ); ?>
+		<?php get_template_part( 'template-parts/home/new-arrivals' ); ?>
 	</main>
 
 	<?php astra_primary_content_bottom(); ?>
