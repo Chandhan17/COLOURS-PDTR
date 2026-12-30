@@ -65,6 +65,35 @@ function colours_child_enqueue_assets() {
 		true
 	);
 
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		$filter_module_path = $theme_directory . '/assets/js/components/catalog-filter-deferred.js';
+		$filter_css_path    = $theme_directory . '/assets/css/components/catalog-filter-deferred.css';
+		$filter_modules    = array(
+			'woocommerce/product-filters',
+			'@wordpress/interactivity',
+		);
+
+		if ( ! file_exists( $filter_module_path ) || ! file_exists( $filter_css_path ) ) {
+			error_log( 'COLOURS deferred catalog filter assets are missing.' );
+		} elseif ( ! function_exists( 'wp_enqueue_script_module' ) ) {
+			error_log( 'COLOURS deferred catalog filters require the WordPress Script Modules API.' );
+		} else {
+			wp_enqueue_style(
+				'colours-catalog-filter-deferred',
+				$theme_uri . '/assets/css/components/catalog-filter-deferred.css',
+				array(),
+				filemtime( $filter_css_path )
+			);
+
+			wp_enqueue_script_module(
+				'colours/catalog-filter-deferred',
+				$theme_uri . '/assets/js/components/catalog-filter-deferred.js',
+				$filter_modules,
+				filemtime( $filter_module_path )
+			);
+		}
+	}
+
 	if ( is_front_page() ) {
 		$hero_css_path        = $theme_directory . '/assets/css/components/hero.css';
 		$hero_js_path         = $theme_directory . '/assets/js/components/hero.js';
