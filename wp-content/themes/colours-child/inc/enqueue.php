@@ -66,9 +66,10 @@ function colours_child_enqueue_assets() {
 	);
 
 	if ( is_front_page() ) {
-		$hero_css_path     = $theme_directory . '/assets/css/components/hero.css';
-		$hero_js_path      = $theme_directory . '/assets/js/components/hero.js';
-		$category_css_path = $theme_directory . '/assets/css/components/shop-by-category.css';
+		$hero_css_path        = $theme_directory . '/assets/css/components/hero.css';
+		$hero_js_path         = $theme_directory . '/assets/js/components/hero.js';
+		$category_css_path    = $theme_directory . '/assets/css/components/shop-by-category.css';
+		$collections_css_path = $theme_directory . '/assets/css/components/featured-collections.css';
 
 		wp_enqueue_style(
 			'colours-hero',
@@ -82,6 +83,13 @@ function colours_child_enqueue_assets() {
 			$theme_uri . '/assets/css/components/shop-by-category.css',
 			array( 'colours-base' ),
 			filemtime( $category_css_path )
+		);
+
+		wp_enqueue_style(
+			'colours-featured-collections',
+			$theme_uri . '/assets/css/components/featured-collections.css',
+			array( 'colours-base' ),
+			filemtime( $collections_css_path )
 		);
 
 		wp_enqueue_script(

@@ -11,6 +11,7 @@ get_header();
 	<main id="main" class="site-main colours-front-page">
 		<?php get_template_part( 'template-parts/home/hero' ); ?>
 		<?php get_template_part( 'template-parts/home/shop-by-category' ); ?>
+		<?php get_template_part( 'template-parts/home/featured-collections' ); ?>
 	</main>
 
 	<?php astra_primary_content_bottom(); ?>
