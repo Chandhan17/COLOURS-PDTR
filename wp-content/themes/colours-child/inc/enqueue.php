@@ -109,6 +109,21 @@ function colours_child_enqueue_assets() {
 		}
 	}
 
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$product_instagram_css_path = $theme_directory . '/assets/css/components/product-instagram-video.css';
+
+		if ( file_exists( $product_instagram_css_path ) ) {
+			wp_enqueue_style(
+				'colours-product-instagram-video',
+				$theme_uri . '/assets/css/components/product-instagram-video.css',
+				array( 'colours-base' ),
+				filemtime( $product_instagram_css_path )
+			);
+		} else {
+			error_log( 'COLOURS product Instagram video stylesheet is missing.' );
+		}
+	}
+
 	if (
 		function_exists( 'is_product' ) &&
 		is_product() &&
