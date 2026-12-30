@@ -12,6 +12,7 @@ Core functionality for the COLOURS men's fashion e-commerce site.
 - `colours-core.php` contains the plugin header, security guard, bootstrap, and lifecycle hook registration.
 - `includes/class-colours-core.php` contains the prefixed plugin class and HPOS compatibility declaration.
 - `includes/class-colours-core-product-category-thumbnails.php` manages product category thumbnails from published products.
+- `includes/class-colours-core-featured-collections.php` registers and manages Featured Collections in the admin dashboard.
 
 ## Product category thumbnails
 
@@ -32,3 +33,7 @@ The WooCommerce `thumbnail_id` term metadata is updated through WordPress term m
 9. Trash or delete a featured image attachment; products that reference it should no longer supply that image as a category thumbnail.
 
 These are manual test scenarios; they are not an automated test suite.
+
+## Featured collections
+
+Featured Collections are managed from the WordPress dashboard using the `colours_collection` post type. The native title and excerpt provide the collection name and short description; the featured image is the banner. Select a WooCommerce product category in Collection Details and set the native Page Attributes order (lower numbers display first). Collections are not public frontend posts or archives.

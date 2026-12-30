@@ -20,6 +20,7 @@ final class Colours_Core {
 	public static function init() {
 		add_action( 'before_woocommerce_init', array( __CLASS__, 'declare_hpos_compatibility' ) );
 		Colours_Core_Product_Category_Thumbnails::init();
+		Colours_Core_Featured_Collections::init();
 	}
 
 	/**
