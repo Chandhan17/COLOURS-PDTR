@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'COLOURS_CORE_FILE', __FILE__ );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-colours-core.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-colours-core-colour-swatches.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-colours-core-product-category-thumbnails.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-colours-core-featured-collections.php';
 

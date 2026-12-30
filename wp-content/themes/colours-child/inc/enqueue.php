@@ -94,6 +94,107 @@ function colours_child_enqueue_assets() {
 		}
 	}
 
+	if (
+		function_exists( 'is_product' ) &&
+		is_product() &&
+		function_exists( 'wc_get_product' ) &&
+		class_exists( 'Colours_Core_Colour_Swatches' )
+	) {
+		$variation_product = wc_get_product( get_queried_object_id() );
+
+		if ( $variation_product instanceof WC_Product && $variation_product->is_type( 'variable' ) ) {
+			$variation_swatches_js_path  = $theme_directory . '/assets/js/components/product-variation-swatches.js';
+			$variation_swatches_css_path = $theme_directory . '/assets/css/components/product-variation-swatches.css';
+
+			if ( ! file_exists( $variation_swatches_js_path ) || ! file_exists( $variation_swatches_css_path ) ) {
+				error_log( 'COLOURS product variation swatch assets are missing.' );
+			} else {
+				$resolved_colours = array();
+
+				foreach ( $variation_product->get_attributes() as $attribute ) {
+					if ( ! ( $attribute instanceof WC_Product_Attribute ) ) {
+						continue;
+					}
+
+					$attribute_label = wp_strip_all_tags( wc_attribute_label( $attribute->get_name() ) );
+
+					if ( ! preg_match( '/\bcolou?r\b/i', $attribute_label ) ) {
+						continue;
+					}
+
+					if ( $attribute->is_taxonomy() ) {
+						$terms = $attribute->get_terms();
+
+						if ( is_wp_error( $terms ) ) {
+							error_log( 'COLOURS could not load product colour attribute terms.' );
+							continue;
+						}
+
+						foreach ( $terms as $term ) {
+							if ( $term instanceof WP_Term ) {
+								$resolved_colours[ $term->slug ] = Colours_Core_Colour_Swatches::resolve_colour(
+									$term->name,
+									$term->slug
+								);
+							}
+						}
+
+						continue;
+					}
+
+					foreach ( $attribute->get_options() as $option ) {
+						if ( ! is_scalar( $option ) ) {
+							continue;
+						}
+
+						$colour_name = sanitize_text_field( (string) $option );
+
+						if ( '' !== $colour_name ) {
+							$resolved_colours[ $colour_name ] = Colours_Core_Colour_Swatches::resolve_colour( $colour_name );
+						}
+					}
+				}
+
+				$variation_swatches_data = array(
+					'mapping'        => Colours_Core_Colour_Swatches::get_mapping(),
+					'resolvedColors' => $resolved_colours,
+					'fallback'       => Colours_Core_Colour_Swatches::FALLBACK_HEX,
+				);
+				$variation_swatches_json = wp_json_encode(
+					$variation_swatches_data,
+					JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+				);
+
+				if ( false === $variation_swatches_json ) {
+					error_log( 'COLOURS could not encode product variation swatch data.' );
+				} else {
+					wp_enqueue_style(
+						'colours-product-variation-swatches',
+						$theme_uri . '/assets/css/components/product-variation-swatches.css',
+						array( 'colours-base' ),
+						filemtime( $variation_swatches_css_path )
+					);
+
+					wp_enqueue_script(
+						'colours-product-variation-swatches',
+						$theme_uri . '/assets/js/components/product-variation-swatches.js',
+						array( 'jquery', 'wc-add-to-cart-variation' ),
+						filemtime( $variation_swatches_js_path ),
+						true
+					);
+
+					if ( ! wp_add_inline_script(
+						'colours-product-variation-swatches',
+						'window.coloursVariationSwatchesData = ' . $variation_swatches_json . ';',
+						'before'
+					) ) {
+						error_log( 'COLOURS could not attach product variation swatch data.' );
+					}
+				}
+			}
+		}
+	}
+
 	if ( is_front_page() ) {
 		$hero_css_path        = $theme_directory . '/assets/css/components/hero.css';
 		$hero_js_path         = $theme_directory . '/assets/js/components/hero.js';

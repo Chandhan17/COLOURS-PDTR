@@ -1,0 +1,154 @@
+.variations select.colours-variation-select--enhanced {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+.colours-variation-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--colours-spacing-3, 0.75rem);
+	max-width: 100%;
+	min-width: 0;
+}
+
+.colours-variation-controls--colour {
+	gap: var(--colours-spacing-4, 1rem);
+}
+
+.colours-variation-swatch-option {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--colours-spacing-2, 0.5rem);
+	min-width: 0;
+}
+
+.colours-variation-selected-colour {
+	color: var(--colours-black, #171717);
+	font-size: 0.875rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.colours-variation-selected-colour[hidden] {
+	display: none;
+}
+
+.colours-variation-control {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	margin: 0;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		border-color var(--colours-transition-duration, 180ms) var(--colours-transition-easing, ease-in-out),
+		background-color var(--colours-transition-duration, 180ms) var(--colours-transition-easing, ease-in-out),
+		opacity var(--colours-transition-duration, 180ms) var(--colours-transition-easing, ease-in-out);
+}
+
+.colours-variation-control--colour {
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 1px solid var(--colours-border-color, #D8D4CF);
+	border-radius: 50%;
+	background-color: var(--colours-variation-swatch-colour, #D8D4CF);
+}
+
+.colours-variation-control--size {
+	min-width: 3rem;
+	min-height: 2.75rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--colours-border-color, #D8D4CF);
+	border-radius: var(--colours-border-radius, 0.125rem);
+	background-color: var(--colours-white, #FFFFFF);
+	color: var(--colours-black, #171717);
+}
+
+.colours-variation-control.is-selected {
+	border: 2px solid var(--colours-gold, #B08D57);
+}
+
+.colours-variation-control--size.is-selected {
+	background-color: var(--colours-ivory, #F5F3F0);
+}
+
+.single-product .summary .variations_form .colours-variation-control--size.is-selected {
+	border: 2px solid var(--colours-gold, #B08D57) !important;
+	background-color: var(--colours-ivory, #F5F3F0) !important;
+	color: var(--colours-black, #171717) !important;
+}
+
+.colours-variation-control:focus-visible {
+	outline: 3px solid var(--colours-gold, #B08D57);
+	outline-offset: 3px;
+}
+
+.colours-variation-control:disabled {
+	opacity: 0.38;
+	cursor: not-allowed;
+}
+
+.colours-variation-control--size:disabled {
+	background-color: var(--colours-ivory, #F5F3F0);
+	color: #77716A;
+	opacity: 0.58 !important;
+}
+
+.variations tr + tr > th.label {
+	margin-bottom: 0.25rem !important;
+}
+
+.variations .reset_variations.colours-variation-reset {
+	display: inline-block;
+	margin-top: var(--colours-spacing-1, 0.25rem);
+	color: var(--colours-black, #171717);
+	font-size: 0.8125rem;
+	opacity: 0.68;
+	text-transform: none;
+	transition:
+		color var(--colours-transition-duration, 180ms) var(--colours-transition-easing, ease-in-out),
+		opacity var(--colours-transition-duration, 180ms) var(--colours-transition-easing, ease-in-out);
+}
+
+.variations .reset_variations.colours-variation-reset:hover,
+.variations .reset_variations.colours-variation-reset:focus-visible {
+	color: var(--colours-gold, #B08D57);
+	opacity: 1;
+}
+
+.variations select.colours-variation-select--enhanced:focus + .colours-variation-controls {
+	outline: 3px solid var(--colours-gold, #B08D57);
+	outline-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+	.colours-variation-controls {
+		gap: var(--colours-spacing-2, 0.5rem);
+	}
+
+	.colours-variation-controls--colour {
+		gap: var(--colours-spacing-3, 0.75rem);
+	}
+
+	.colours-variation-control--colour {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.colours-variation-control--size {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0.75rem;
+	}
+}
