@@ -18,6 +18,91 @@ function colours_child_register_storefront_menus() {
 add_action( 'after_setup_theme', 'colours_child_register_storefront_menus', 20 );
 
 /**
+ * Exclude invalid and placeholder attachments from the current product gallery.
+ *
+ * @param array     $gallery_image_ids Gallery attachment IDs.
+ * @param WC_Product $product          Product object.
+ * @return array
+ */
+function colours_child_filter_product_gallery_image_ids( $gallery_image_ids, $product ) {
+	if (
+		! function_exists( 'is_product' ) ||
+		! is_product() ||
+		! ( $product instanceof WC_Product ) ||
+		$product->get_id() !== absint( get_queried_object_id() ) ||
+		! is_array( $gallery_image_ids )
+	) {
+		return $gallery_image_ids;
+	}
+
+	$featured_image_id       = absint( $product->get_image_id() );
+	$placeholder_image_id    = absint( get_option( 'woocommerce_placeholder_image' ) );
+	$placeholder_image_url   = function_exists( 'wc_placeholder_img_src' ) ? wc_placeholder_img_src() : '';
+	$placeholder_image_path  = wp_parse_url( $placeholder_image_url, PHP_URL_PATH );
+	$placeholder_image_name  = basename( (string) $placeholder_image_path );
+	$placeholder_image_name  = preg_replace( '/-\d+x\d+(?=\.[^.]+$)/', '', $placeholder_image_name );
+	$valid_gallery_image_ids = array();
+
+	foreach ( $gallery_image_ids as $gallery_image_id ) {
+		$gallery_image_id = absint( $gallery_image_id );
+
+		if (
+			! $gallery_image_id ||
+			$gallery_image_id === $featured_image_id ||
+			( $placeholder_image_id && $gallery_image_id === $placeholder_image_id ) ||
+			! wp_attachment_is_image( $gallery_image_id )
+		) {
+			continue;
+		}
+
+		$image_source = wp_get_attachment_image_src( $gallery_image_id, 'full' );
+
+		if ( false === $image_source || empty( $image_source[0] ) ) {
+			continue;
+		}
+
+		$image_path = wp_parse_url( $image_source[0], PHP_URL_PATH );
+		$image_name = basename( (string) $image_path );
+		$image_name = preg_replace( '/-\d+x\d+(?=\.[^.]+$)/', '', $image_name );
+
+		if ( $placeholder_image_name && $image_name === $placeholder_image_name ) {
+			continue;
+		}
+
+		$valid_gallery_image_ids[] = $gallery_image_id;
+	}
+
+	return $valid_gallery_image_ids;
+}
+add_filter( 'woocommerce_product_gallery_attachment_ids', 'colours_child_filter_product_gallery_image_ids', 10, 2 );
+
+/**
+ * Hide the SKU label when the current product has no SKU.
+ *
+ * @param bool $enabled Whether SKU output is enabled.
+ * @return bool
+ */
+function colours_child_hide_missing_product_sku( $enabled ) {
+	if (
+		! $enabled ||
+		! function_exists( 'is_product' ) ||
+		! is_product() ||
+		! function_exists( 'wc_get_product' )
+	) {
+		return $enabled;
+	}
+
+	$product = wc_get_product( get_queried_object_id() );
+
+	if ( ! ( $product instanceof WC_Product ) || '' !== $product->get_sku() ) {
+		return $enabled;
+	}
+
+	return false;
+}
+add_filter( 'wc_product_sku_enabled', 'colours_child_hide_missing_product_sku' );
+
+/**
  * Remove Astra header output before rendering the custom header.
  *
  * @return void

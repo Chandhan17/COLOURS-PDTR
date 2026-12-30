@@ -94,6 +94,21 @@ function colours_child_enqueue_assets() {
 		}
 	}
 
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$single_product_css_path = $theme_directory . '/assets/css/components/single-product.css';
+
+		if ( file_exists( $single_product_css_path ) ) {
+			wp_enqueue_style(
+				'colours-single-product',
+				$theme_uri . '/assets/css/components/single-product.css',
+				array( 'colours-base' ),
+				filemtime( $single_product_css_path )
+			);
+		} else {
+			error_log( 'COLOURS single product stylesheet is missing.' );
+		}
+	}
+
 	if (
 		function_exists( 'is_product' ) &&
 		is_product() &&
