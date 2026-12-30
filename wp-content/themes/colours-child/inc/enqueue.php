@@ -66,14 +66,22 @@ function colours_child_enqueue_assets() {
 	);
 
 	if ( is_front_page() ) {
-		$hero_css_path = $theme_directory . '/assets/css/components/hero.css';
-		$hero_js_path  = $theme_directory . '/assets/js/components/hero.js';
+		$hero_css_path     = $theme_directory . '/assets/css/components/hero.css';
+		$hero_js_path      = $theme_directory . '/assets/js/components/hero.js';
+		$category_css_path = $theme_directory . '/assets/css/components/shop-by-category.css';
 
 		wp_enqueue_style(
 			'colours-hero',
 			$theme_uri . '/assets/css/components/hero.css',
 			array( 'colours-base' ),
 			filemtime( $hero_css_path )
+		);
+
+		wp_enqueue_style(
+			'colours-shop-by-category',
+			$theme_uri . '/assets/css/components/shop-by-category.css',
+			array( 'colours-base' ),
+			filemtime( $category_css_path )
 		);
 
 		wp_enqueue_script(
