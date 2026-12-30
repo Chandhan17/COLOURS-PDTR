@@ -13,6 +13,7 @@ get_header();
 		<?php get_template_part( 'template-parts/home/shop-by-category' ); ?>
 		<?php get_template_part( 'template-parts/home/featured-collections' ); ?>
 		<?php get_template_part( 'template-parts/home/new-arrivals' ); ?>
+		<?php get_template_part( 'template-parts/home/best-sellers' ); ?>
 	</main>
 
 	<?php astra_primary_content_bottom(); ?>
