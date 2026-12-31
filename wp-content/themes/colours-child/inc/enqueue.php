@@ -65,6 +65,22 @@ function colours_child_enqueue_assets() {
 		true
 	);
 
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		$cart_count_js_path = $theme_directory . '/assets/js/components/cart-count.js';
+
+		if ( file_exists( $cart_count_js_path ) ) {
+			wp_enqueue_script(
+				'colours-cart-count',
+				$theme_uri . '/assets/js/components/cart-count.js',
+				array( 'wc-blocks-data-store' ),
+				filemtime( $cart_count_js_path ),
+				true
+			);
+		} else {
+			error_log( 'COLOURS cart count script is missing.' );
+		}
+	}
+
 	if ( function_exists( 'is_shop' ) && is_shop() ) {
 		$filter_module_path = $theme_directory . '/assets/js/components/catalog-filter-deferred.js';
 		$filter_css_path    = $theme_directory . '/assets/css/components/catalog-filter-deferred.css';
