@@ -66,6 +66,19 @@ function colours_child_enqueue_assets() {
 	);
 
 	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		$cart_css_path = $theme_directory . '/assets/css/components/cart.css';
+
+		if ( file_exists( $cart_css_path ) ) {
+			wp_enqueue_style(
+				'colours-cart',
+				$theme_uri . '/assets/css/components/cart.css',
+				array( 'colours-base' ),
+				filemtime( $cart_css_path )
+			);
+		} else {
+			error_log( 'COLOURS cart stylesheet is missing.' );
+		}
+
 		$cart_count_js_path = $theme_directory . '/assets/js/components/cart-count.js';
 
 		if ( file_exists( $cart_count_js_path ) ) {
